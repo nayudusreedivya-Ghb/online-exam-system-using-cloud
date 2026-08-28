@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Online Exam</title>
+</head>
+
+<body style="font-family:Arial; margin:40px;">
+
+    <h1>Online Examination</h1>
+
+    <h3>Student: {{ name }}</h3>
+
+    <form action="/submit" method="POST">
+
+        <input type="hidden" name="name" value="{{ name }}">
+
+        {% for question in questions %}
+
+            <div style="margin-bottom:30px;">
+
+                <h3>
+                    Question {{ loop.index }}:
+                    {{ question.question }}
+                </h3>
+
+                {% for option in question.options %}
+
+                    <input type="radio"
+                           name="question{{ loop.parent.index0 }}"
+                           value="{{ option }}"
+                           required>
+
+                    {{ option }}
+
+                    <br>
+
+                {% endfor %}
+
+            </div>
+
+        {% endfor %}
+
+        <button type="submit">
+            Submit Exam
+        </button>
+
+    </form>
+
+</body>
+</html>
